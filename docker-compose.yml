@@ -1,0 +1,18 @@
+services:
+  app:
+    build: ./app
+    environment:
+      CAR_HOST: ${CAR_HOST:-sim}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:8080"
+    restart: unless-stopped
+  sim:
+    build: ./sim
+    restart: unless-stopped
+  firmware:
+    build: ./firmware
+    image: surveillance-car-firmware
+    profiles: [firmware]
+    volumes:
+      - ./firmware:/sketch

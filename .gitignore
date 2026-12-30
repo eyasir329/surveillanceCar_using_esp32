@@ -1,0 +1,7 @@
+.env
+firmware/surveillance_car/secrets.h
+build/
+__pycache__/
+
+# local only: old web app and original photo (has GPS data)
+archive/

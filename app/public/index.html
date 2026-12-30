@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surveillance Car</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Surveillance Car</h1>
+      <p id="link" role="status">Connecting…</p>
+    </header>
+    <main>
+      <figure>
+        <img id="video" alt="Live camera of the car" />
+        <figcaption>
+          <button id="reload">Reload video</button>
+          <button id="snapshot">Save snapshot</button>
+        </figcaption>
+      </figure>
+      <section aria-label="Camera">
+        <h2>Camera <small>arrow keys</small></h2>
+        <div class="pad">
+          <button class="up" data-cmd="cam_up" data-key="ArrowUp" aria-label="Camera up">▲</button>
+          <button class="left" data-cmd="cam_left" data-key="ArrowLeft" aria-label="Camera left">◀</button>
+          <button class="mid" data-cmd="cam_center" data-key="KeyC" aria-label="Center camera">●</button>
+          <button class="right" data-cmd="cam_right" data-key="ArrowRight" aria-label="Camera right">▶</button>
+          <button class="down" data-cmd="cam_down" data-key="ArrowDown" aria-label="Camera down">▼</button>
+        </div>
+      </section>
+      <section aria-label="Drive">
+        <h2>Drive <small>W A S D, X centers, Space stops</small></h2>
+        <div class="pad">
+          <button class="up" data-cmd="forward" data-key="KeyW" aria-label="Forward">▲</button>
+          <button class="left" data-cmd="left" data-key="KeyA" aria-label="Steer left">◀</button>
+          <button class="mid" data-cmd="center" data-key="KeyX" aria-label="Center steering">●</button>
+          <button class="right" data-cmd="right" data-key="KeyD" aria-label="Steer right">▶</button>
+          <button class="down" data-cmd="backward" data-key="KeyS" aria-label="Backward">▼</button>
+        </div>
+        <button id="stop" data-cmd="stop" data-key="Space">STOP</button>
+        <label>Speed <output id="speedOut">150</output>
+          <input id="speed" type="range" min="80" max="255" value="150" />
+        </label>
+      </section>
+      <dl>
+        <div><dt>Motor</dt><dd id="motor">–</dd></div>
+        <div><dt>Steering</dt><dd id="steer">–</dd></div>
+        <div><dt>Pan</dt><dd id="pan">–</dd></div>
+        <div><dt>Tilt</dt><dd id="tilt">–</dd></div>
+      </dl>
+    </main>
+  </body>
+</html>
